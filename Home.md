@@ -9,10 +9,11 @@
 O projeto foi dividido em quatro pastas principais: candidatos, legendas, tse, votos; onde cada uma é responsável por consultar o seu repositório específico de dados.
 
 Cada pasta tem 4 arquivos principais:
-- *columns.py* - _Cada repositório possui uma lógica diferente para informar quais colunas determinada consulta deve retornar, esse script implementa esta lógica_
-- *options.py* - _Como cada consulta possui parâmetros diferentes, nesse script implementamos como utilizaremos essas opções_
-- *processors.py* - 
-- *readers.py* - 
+- **columns.py** - _Informa quais colunas uma dada consulta deve retornar_
+- **options.py** - _Especifica parâmetros da consulta api/web_
+- **readers.py** - _Responsável por encontrar o arquivo(s) fonte da consulta e retornar num DataFrame_
+- **processors.py** - _Responsável por pós-processar o DataFrame retornado pelor readers.py_
+
 
 
 
