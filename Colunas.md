@@ -1,11 +1,152 @@
 Cada tipo consulta retorna colunas diferentes. Para que esta funcionalidade fosse implementada foi necessário mapear todos os casos em que as colunas se diferem nos diferentes anos, cargos e agregações.
 
-Esta lógica é implementada para cada repositório no arquivo _**lib/{repositorio}/columns.py**_
-Para mais informações da estrutura básica leia [Estrutura do Projeto](Estrutura)
+Esta lógica é implementada para cada repositório no arquivo _**lib/{repositorio}/columns.py**_.
+(Para mais informações da estrutura básica leia [Estrutura do Projeto](Estrutura))
 
 ## Repositório Eleições por Cargo _([lib/tse/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/tse/columns.py))_
 Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. 
 Logo só foi necessário dividir as colunas por agregação política e agregação regional
+
+### Agregação Política - Candidato
+#### Agregação Regional - Brasil
+_Base Padrão_
+ - ANO_ELEICAO
+ - NUM_TURNO
+ - DESCRICAO_ELEICAO
+ - SIGLA_UE
+ - DESCRICAO_UE
+ - CODIGO_CARGO
+ - DESCRICAO_CARGO
+ - NOME_CANDIDATO
+ - NUMERO_CANDIDATO
+ - CPF_CANDIDATO
+ - NOME_URNA_CANDIDATO
+ - COD_SITUACAO_CANDIDATURA
+ - DES_SITUACAO_CANDIDATURA
+ - NUMERO_PARTIDO
+ - SIGLA_PARTIDO
+ - NOME_PARTIDO
+ - CODIGO_LEGENDA
+ - SIGLA_LEGENDA
+ - COMPOSICAO_LEGENDA
+ - NOME_LEGENDA
+ - CODIGO_OCUPACAO
+ - DESCRICAO_OCUPACAO
+ - DATA_NASCIMENTO
+ - NUM_TITULO_ELEITORAL_CANDIDATO
+ - IDADE_DATA_ELEICAO
+ - CODIGO_SEXO
+ - DESCRICAO_SEXO
+ - COD_GRAU_INSTRUCAO
+ - DESCRICAO_GRAU_INSTRUCAO
+ - CODIGO_ESTADO_CIVIL
+ - DESCRICAO_ESTADO_CIVIL
+ - CODIGO_COR_RACA
+ - DESCRICAO_COR_RACA
+ - CODIGO_NACIONALIDADE
+ - DESCRICAO_NACIONALIDADE
+ - SIGLA_UF_NASCIMENTO
+ - COD_MUN_TSE_NASCIMENTO
+ - NOME_MUNICIPIO_NASCIMENTO
+ - DESPESA_MAX_CAMPANHA
+ - COD_SIT_TOT_TURNO
+ - DESC_SIT_TOT_TURNO
+ - NM_EMAIL
+ - TIPO_LEGENDA
+ - SIGLA_COLIGACAO
+ - NOME_COLIGACAO
+ - COMPOSICAO_COLIGACAO
+ - QTDE_VOTOS
+#### Agregação Regional - Macro-Região
+_Adicionar_
+- CODIGO_MACRO
+- NOME_MACRO
+#### Agregação Regional - UF
+_Adicionar_
+- UF
+- NOME_UF
+#### Agregação Regional - Meso Região
+_Adicionar_
+- CODIGO_MESO
+- NOME_MESO
+
+#### Agregação Regional - Micro Região
+_Adicionar_
+- CODIGO_MICRO
+- NOME_MICRO
+
+#### Agregação Regional - Município
+_Adicionar_
+- COD_MUN_TSE
+- COD_MUN_IBGE
+- NOME_MUNICIPIO
+
+#### Agregação Regional - Município-Zona
+_Adicionar_
+- NUM_ZONA
+
+#### Agregação Regional - Zona
+_Remover_
+- COD_MUN_TSE
+- COD_MUN_IBGE
+- NOME_MUNICIPIO
+
+_Adicionar_
+- NUM_ZONA
+
+### Sobre as Agregações Regionais Zona e Município-Zona
+A coluna NUM_ZONA é um número inteiro e não único para cada zona. Uma Zona pode conter muitos ou nenhum município e um Município pode muitas ou nenhuma Zona. São Paulo, por exemplo, possui 35 zonas; enquanto no Acre existem zonas agregando 4 municípios. Esse relacionamento complexo foi o que tornou essas agregações mais difíceis de se organizar.
+
+### Agregação Política - Legenda
+#### Agregação Regional - Brasil
+_Base Padrão_
+ - ANO_ELEICAO
+ - NUM_TURNO
+ - DESCRICAO_ELEICAO
+ - SIGLA_UE
+ - DESCRICAO_UE
+ - CODIGO_CARGO
+ - DESCRICAO_CARGO
+ - NUMERO_PARTIDO
+ - SIGLA_PARTIDO
+ - NOME_PARTIDO
+ - QTDE_VOTOS
+#### Agregação Regional - Macro-Região
+_Adicionar_
+- CODIGO_MACRO
+- NOME_MACRO
+#### Agregação Regional - UF
+_Adicionar_
+- UF
+- NOME_UF
+#### Agregação Regional - Meso Região
+_Adicionar_
+- CODIGO_MESO
+- NOME_MESO
+
+#### Agregação Regional - Micro Região
+_Adicionar_
+- CODIGO_MICRO
+- NOME_MICRO
+
+#### Agregação Regional - Município
+_Adicionar_
+- COD_MUN_TSE
+- COD_MUN_IBGE
+- NOME_MUNICIPIO
+
+#### Agregação Regional - Município-Zona
+_Adicionar_
+- NUM_ZONA
+
+#### Agregação Regional - Zona
+_Remover_
+- COD_MUN_TSE
+- COD_MUN_IBGE
+- NOME_MUNICIPIO
+
+_Adicionar_
+- NUM_ZONA
 
 ## Repositório Resultados da Eleição _([lib/votos/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/votos/columns.py))_
 Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. Logo só foi necessário dividir as colunas por agregação regional.
