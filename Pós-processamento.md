@@ -35,3 +35,16 @@ Para esta agregação ser implementada, o pipeline teve que ser alterado para:
 `join com tabela de regiões > filtragem > ordenamento`
 
 Como os dados lidos do repositório não continham os dados das regiões (Código-Macro, Nome-Macro, etc), foi necessário efetuar o processo de join dessas duas tabelas. Este passo substitui o passo padrão de agregação.
+
+## Repositório Candidatos _([lib/candidatos/processors.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/candidatos/processors.py))_
+- `CandidatosStepProcessor` implementa os algoritmos de agregação, filtragem e ordenamento
+- `CandidatosCsvProcessor` estende `CandidatosStepProcessor` e implementa o retorno no formato CSV
+- `CandidatosDataTableProcessor` estende `CandidatosStepProcessor` e implementa o retorno no formato JSON
+- `CandidatosGzipProcessor` estende `CandidatosCsvProcessor` e implementa o retorno no formato Gzip
+
+## Repositório Legendas _([lib/legendas/processors.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/legendas/processors.py))_
+- `LegendasStepProcessor` implementa os algoritmos de agregação, filtragem e ordenamento
+- `LegendasCsvProcessor` estende `LegendasStepProcessor` e implementa o retorno no formato CSV
+- `LegendasDataTableProcessor` estende `LegendasStepProcessor` e implementa o retorno no formato JSON
+- `LegendasGzipProcessor` estende `LegendasCsvProcessor` e implementa o retorno no formato Gzip
+
