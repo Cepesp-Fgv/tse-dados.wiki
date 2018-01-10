@@ -19,5 +19,7 @@ e a coluna EMAIL_CANDIDATO só passa a existir a partir de 2010
 ## Repositório Legendas _([lib/legendas/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/legendas/columns.py))_
 Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. Logo só existe uma única lista de colunas.
 
+Uma [correção](https://github.com/Cepesp-Fgv/tse-dados/blob/5ed7b2248ac22cf3a029cb2068e793933342b427/CepespDataWeb/lib/legendas/readers.py#L34) foi aplicada para padronizar a coluna SEQUENCIAL_COLIGACAO, pois ela está presente nos arquivos do repositório como SEQUENCIA_COLIGACAO (faltando um L na palavra SEQUENCIAL)
+
 ### Ordem das colunas
 A ordem em que as colunas são especificadas influencia na ordem do arquivo final, elas foram organizadas de modo em que o ano da eleição é o primeiro dado, logo em seguida exibimos as colunas com os dados da agregação regional e/ou política quando disponíveis e por fim os dados da votação, candidato ou legenda selecionada.
