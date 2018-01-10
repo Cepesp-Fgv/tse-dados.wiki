@@ -1,4 +1,4 @@
-Após os arquivos dos repositórios serem lidos e reunidos num único _DataFrame_, é trabalho do pós-processamento agregar filtrar e retornar esses dados no formato solicitado pela aplicação.
+Após os arquivos dos repositórios serem lidos e reunidos num único _DataFrame_. Os arquivos de pós-processamento de cada repositório _**lib/{repositorio}/processors.py**_ são responsáveis por agregar, filtrar, ordernar e retornar esses dados no formato solicitado pela aplicação.
 
 Existem 3 formatos de retorno:
  - CSV - Formato de retorno padrão da API Rest
