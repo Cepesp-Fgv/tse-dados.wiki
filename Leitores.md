@@ -5,6 +5,7 @@ Neste repositório estruturamos os arquivos da seguinte forma:
 - `storage/micro/{ano}/{cargo}/000000_0.gz` Para agregações regionais maiores ou iguais a Micro-Região (Brasil, Macro, Meso e Micro)
 - `storage/mun/{ano}/{cargo}/000000_0.gz` Para agregação regional Município
 - `storage/munzona/{ano}/{cargo}/000000_0.gz` Para agregação regional Município-Zona ou Zona
+- `storage/detalhe/{ano}/{cargo}/000000_0.gz` Para agregação política é Detalhes da Eleição
 
 Quando selecionado votos brancos adicionamos ao pós-processamento os seguintes arquivos:
 - `storage/micro/{ano}/{cargo}/brancos/000000_0.gz` Para agregações regionais maiores ou iguais a Micro-Região (Brasil, Macro, Meso e Micro)
