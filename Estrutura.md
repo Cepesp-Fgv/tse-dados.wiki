@@ -1,5 +1,7 @@
 ## Estrutura Principal do Projeto
 
+Última atualização: 09/01/2018
+
 - lib/
     - candidatos/ 
     - legendas/
