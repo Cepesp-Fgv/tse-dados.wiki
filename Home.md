@@ -6,3 +6,4 @@ _Última atualização: 09/01/2018_
  - [Seletores de Colunas](Colunas)
  - [Leitores de Dados](Leitores)
  - [Pós-Processamento](Pós-processamento)
+ - [Pré-processamento](Pré-processamento)
