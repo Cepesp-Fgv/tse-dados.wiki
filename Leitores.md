@@ -35,4 +35,12 @@ Neste repositório estruturamos os arquivos da seguinte forma:
 - `storage/legendas/{ano}/legendas_{ano}.csv.gz`
 - `storage/legendas/{ano}/legendas_{ano}_presidente.csv.gz` Quando o cargo selecionado é _Presidente_
 
+# Caching
+Os arquivos de leitores são divididos em dois: o leitor padrão e o leitor de cache. O funcionamento é bem simples. Se a consulta já aconteceu antes o leitor de cache já retorna o arquivo armazenado sem a necessidade de pós-processar o arquivo novamente.
 
+Esses arquivos seguem o seguinte formato:
+`static/cache/{hash}.gz`
+O _hash_ é um código que identifica uma consulta única.
+
+### Defasagem do Cache
+Em alguns casos, após alguma correção de bug ou alteração no pós-processamento ou nas colunas é necessário apagar os arquivos da pasta `static/cache/` para que novas consultas sejam geradas no lugar.
