@@ -11,7 +11,10 @@ Logo só foi necessário dividir as colunas por agregação política e agregaç
 Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. Logo só foi necessário dividir as colunas por agregação regional.
 
 ## Repositório Candidatos _([lib/candidatos/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/candidatos/columns.py))_
-Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. Logo só existe uma única lista de colunas.
+Foi aplicada uma [correção](https://github.com/Cepesp-Fgv/tse-dados/blob/5ed7b2248ac22cf3a029cb2068e793933342b427/CepespDataWeb/lib/candidatos/readers.py#L46) para garantir a padronização das colunas no decorrer dos anos. Como o processo de leitura e padronização ocorre antes do processo de seleção de colunas, então só foi necessário construir uma única lista de colunas.
+
+A [correção](https://github.com/Cepesp-Fgv/tse-dados/blob/5ed7b2248ac22cf3a029cb2068e793933342b427/CepespDataWeb/lib/candidatos/readers.py#L46) foi necessária pois as colunas CODIGO_COR_RACA e DESCRICAO_COR_RACA só passam a existir nos anos posteriores à 2014
+e a coluna EMAIL_CANDIDATO só passa a existir a partir de 2010
 
 ## Repositório Legendas _([lib/legendas/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/legendas/columns.py))_
 Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. Logo só existe uma única lista de colunas.
