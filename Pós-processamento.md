@@ -31,5 +31,7 @@ No caso do cargo presidente foi necessário sobrescrever a coluna _NUMERO_PARTID
 - `VotosMunGzipOutputProcessor` estende `VotosMunCsvOutputProcessor` e implementa o retorno no formato Gzip
 ### Agregação Regional - Votação Seção
 Para esta agregação ser implementada, o pipeline teve que ser alterado para: 
+
 `join com tabela de regiões > filtragem > ordenamento`
+
 Como os dados lidos do repositório não continham os dados das regiões (Código-Macro, Nome-Macro, etc), foi necessário efetuar o processo de join dessas duas tabelas. Este passo substitui o passo padrão de agregação.
