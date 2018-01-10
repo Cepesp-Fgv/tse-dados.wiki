@@ -1,6 +1,4 @@
-_Última atualização: 09/01/2018_
-
-## Estrutura Principal do Projeto
+# Estrutura Principal do Projeto
 
 - lib/
     - candidatos/ 
