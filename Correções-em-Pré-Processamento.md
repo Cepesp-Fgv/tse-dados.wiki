@@ -1,4 +1,4 @@
-## Adicionar Cargos Extras 2014
+## Adicionar Cargos Extras (2014)
 * Anos afetados: 2014
 * Bases afetadas: candidatos
 
@@ -9,7 +9,7 @@ def apply(self, df):
     return df
 ```
 
-## Correção Descrição Eleição 2014
+## Correção Descrição Eleição (2014)
 * Anos afetados: 2014
 * Bases afetadas: votos, candidatos, legendas
 
@@ -27,7 +27,7 @@ def apply(self, df: pd.DataFrame):
     return df
 ```
 
-## Correção Descrição Eleição 2010
+## Correção Descrição Eleição (2010)
 * Anos afetados: 2010
 * Bases afetadas: votos, candidatos, legendas
 
