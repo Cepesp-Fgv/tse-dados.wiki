@@ -44,7 +44,7 @@ def apply(self, df: pd.DataFrame):
     return df
 ```
 
-## Padronização da Descrição Eleição
+## Padronização do Código Situação Turno
 * Anos afetados: 2014, 2010
 * Bases afetadas: candidatos
 
