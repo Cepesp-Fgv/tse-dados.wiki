@@ -2,7 +2,7 @@
 * Anos afetados: 2014
 * Bases afetadas: candidatos
 
-Correção: Para corrigir os candidatos faltantes, geramos uma base separada a combinamos no arquivo principal
+**Correção**: Para corrigir os candidatos faltantes, geramos uma base separada a combinamos no arquivo principal
 ```python
 def apply(self, df):
     df = df.append(self.candidatos_extras, ignore_index=True, verify_integrity=True)
@@ -10,7 +10,7 @@ def apply(self, df):
     return df
 ```
 
-Teste: Procuramos pelos novos candidatos realizamos consultas. Esse número deve ser maior que zero.
+**Teste**: Procuramos pelos novos candidatos realizamos consultas. Esse número deve ser maior que zero.
 ```python
 def test(self, client):
     df_2 = client.get_candidates(year=2014, job=2)
@@ -28,7 +28,7 @@ def test(self, client):
 * Anos afetados: 2014
 * Bases afetadas: votos, candidatos, legendas
 
-Correção: Substituímos todas as versões encontradas de descrição por uma nova e padronizada
+**Correção**: Substituímos todas as versões encontradas de descrição por uma nova e padronizada
 ```python
 descriptions = [
      "ELEIÇÕES GERAIS 2014",
@@ -43,7 +43,7 @@ def apply(self, df: pd.DataFrame):
     return df
 ```
 
-Teste: Procuramos se existe resultado com a nova descrição eleição em todas as bases
+**Teste**: Procuramos se existe resultado com a nova descrição eleição em todas as bases
 ```python
 def _count_df(self, df):
     total = 0
@@ -75,7 +75,7 @@ def test(self, client):
 * Anos afetados: 2010
 * Bases afetadas: votos, candidatos, legendas
 
-Correção: Substituímos todas as versões encontradas de descrição por uma nova e padronizada
+**Correção**: Substituímos todas as versões encontradas de descrição por uma nova e padronizada
 ```python
 descriptions = [
      "ELEIÇÕES 2010",
@@ -89,7 +89,7 @@ def apply(self, df: pd.DataFrame):
     return df
 ```
 
-Teste: Procuramos se existe resultado com a nova descrição eleição em todas as bases
+**Teste**: Procuramos se existe resultado com a nova descrição eleição em todas as bases
 ```python
 def _count_df(self, df):
     total = 0
@@ -121,7 +121,7 @@ def test(self, client):
 * Anos afetados: 2014, 2010
 * Bases afetadas: candidatos
 
-Correção: Substituímos todas os códigos pesquisando pela descrição do código situação turno
+**Correção**: Substituímos todas os códigos pesquisando pela descrição do código situação turno
 ```python
 def apply(self, df: pd.DataFrame):
     df.at[df["COD_SIT_TOT_TURNO"] == "-1", "DESC_SIT_TOT_TURNO"] = "#NULO#"
@@ -138,7 +138,7 @@ def apply(self, df: pd.DataFrame):
 * Anos afetados: 2014
 * Bases afetadas: legendas
 
-Correção: No ano 2014 existe uma coluna chamada CODIGO_COLIGACAO que já possui o sequencial correto nos casos de partido isolados. Nesse caso, para corrigir, bastou somente fundir os dados das colunas SEQUENCIA_COLIGACAO e CODIGO_COLIGACAO.
+**Correção**: No ano 2014 existe uma coluna chamada CODIGO_COLIGACAO que já possui o sequencial correto nos casos de partido isolados. Nesse caso, para corrigir, bastou somente fundir os dados das colunas SEQUENCIA_COLIGACAO e CODIGO_COLIGACAO.
 ```python
 def apply(self, df: pd.DataFrame):
     df.loc[df['SEQUENCIA_COLIGACAO'] == '#NE#', 'SEQUENCIA_COLIGACAO'] = df['CODIGO_COLIGACAO']
@@ -147,7 +147,7 @@ def apply(self, df: pd.DataFrame):
     return df
 ```
 
-Teste: Checamos se ainda existe NOME_COLIGACAO ou SEQUENCIAL_COLIGACAO com valor #NE#
+**Teste**: Checamos se ainda existe NOME_COLIGACAO ou SEQUENCIAL_COLIGACAO com valor #NE#
 ```python
 def test(self, client):
     df = client.get_coalitions(year=2014, job=3, columns=['SEQUENCIAL_COLIGACAO'])
@@ -161,7 +161,7 @@ def test(self, client):
 * Anos afetados: 2010
 * Bases afetadas: legendas
 
-Correção: No ano 2010, não existia coluna CODIGO_COLIGACAO, nesse caso a única solução possível é aplica um join da legenda com os candidatos e extrair o CODIGO_LEGENDA para o SEQUENCIA_COLIGACAO
+**Correção**: No ano 2010, não existia coluna CODIGO_COLIGACAO, nesse caso a única solução possível é aplica um join da legenda com os candidatos e extrair o CODIGO_LEGENDA para o SEQUENCIA_COLIGACAO
 ```python
 idx = ['ANO_ELEICAO', 'NUM_TURNO', 'CODIGO_CARGO', 'NUMERO_PARTIDO']
 
@@ -177,7 +177,7 @@ def apply(self, df: pd.DataFrame):
         return df
 ```
 
-Teste: Checamos se existe SEQUENCIAL_COLIGACAO entre 0 e 10000, pois as SEQUENCIAL_COLIGACAO devem ser números acima de 6 dígitos.
+**Teste**: Checamos se existe SEQUENCIAL_COLIGACAO entre 0 e 10000, pois as SEQUENCIAL_COLIGACAO devem ser números acima de 6 dígitos.
 ```python
 def test(self, client):
     df = client.get_coalitions(year=2010, job=1, columns=['SEQUENCIAL_COLIGACAO'])
@@ -190,7 +190,7 @@ def test(self, client):
 Anos afetados: 1998, 2000, 2002, 2004, 2006, 2008, 2010, 2012
 Bases afetadas: candidatos
 
-Correção: Nos anos anteriores a 2014, não existiam as colunas CODIGO_COR_RACA e DESCRICAO_COR_RACA. A correção visa padronizar as colunas no decorrer dos anos.
+**Correção**: Nos anos anteriores a 2014, não existiam as colunas CODIGO_COR_RACA e DESCRICAO_COR_RACA. A correção visa padronizar as colunas no decorrer dos anos.
 ```python
 def apply(self, df: pd.DataFrame):
     df["CODIGO_COR_RACA"] = "-1"
@@ -203,7 +203,7 @@ def apply(self, df: pd.DataFrame):
 * Anos afetados: 1998, 2000, 2002, 2004, 2006, 2008, 2010
 * Bases afetadas: candidatos
 
-Correção: Nos anos anteriores a 2012, não existia a coluna EMAIL_CANDIDATO. A correção visa padronizar as colunas no decorrer dos anos.
+**Correção**: Nos anos anteriores a 2012, não existia a coluna EMAIL_CANDIDATO. A correção visa padronizar as colunas no decorrer dos anos.
 ```python
 def apply(self, df: pd.DataFrame):
     df["EMAIL_CANDIDATO"] = "#NE#"
