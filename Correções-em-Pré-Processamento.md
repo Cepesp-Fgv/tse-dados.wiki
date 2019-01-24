@@ -43,6 +43,34 @@ def apply(self, df: pd.DataFrame):
     return df
 ```
 
+**Teste**: Procuramos se existe resultado com a nova descrição eleição em todas as bases
+```python
+def _count_df(self, df):
+    total = 0
+    for desc in self.descriptions:
+        total += len(df[df['DESCRICAO_ELEICAO'] == desc])
+
+    return total
+
+def test(self, client):
+    for j in [1, 3, 5, 6, 7, 8]:
+        cand_df = client.get_candidates(year=2014, job=j)
+        legendas_df = client.get_coalitions(year=2014, job=j)
+        votos_df = client.get_votes(year=2014, job=j, regional_aggregation=0,
+                                    columns=['DESCRICAO_ELEICAO', 'QTDE_VOTOS'])
+
+        assert self._count_df(cand_df) == 0, "candidatos, 2014, job %d" % j
+        assert self._count_df(legendas_df) == 0, "legendas, 2014, job %d" % j
+        assert self._count_df(votos_df) == 0, "votos, 2014, job %d" % j
+
+    for j in [2, 4, 9, 10]:
+        cand_df = client.get_candidates(year=2014, job=j)
+        legendas_df = client.get_coalitions(year=2014, job=j)
+
+        assert self._count_df(cand_df) == 0, "candidatos, 2014, job %d" % j
+        assert self._count_df(legendas_df) == 0, "legendas, 2014, job %d" % j
+```
+
 ## Correção SEQUENCIA_COLIGACAO 2014
 * Anos afetados: 2014
 * Bases afetadas: legendas (NOT legendas_presidente)
@@ -89,34 +117,6 @@ def apply(self, df: pd.DataFrame):
     df["EMAIL_CANDIDATO"] = "#NE#"
 
     return df
-```
-
-**Teste**: Procuramos se existe resultado com a nova descrição eleição em todas as bases
-```python
-def _count_df(self, df):
-    total = 0
-    for desc in self.descriptions:
-        total += len(df[df['DESCRICAO_ELEICAO'] == desc])
-
-    return total
-
-def test(self, client):
-    for j in [1, 3, 5, 6, 7, 8]:
-        cand_df = client.get_candidates(year=2014, job=j)
-        legendas_df = client.get_coalitions(year=2014, job=j)
-        votos_df = client.get_votes(year=2014, job=j, regional_aggregation=0,
-                                    columns=['DESCRICAO_ELEICAO', 'QTDE_VOTOS'])
-
-        assert self._count_df(cand_df) == 0, "candidatos, 2014, job %d" % j
-        assert self._count_df(legendas_df) == 0, "legendas, 2014, job %d" % j
-        assert self._count_df(votos_df) == 0, "votos, 2014, job %d" % j
-
-    for j in [2, 4, 9, 10]:
-        cand_df = client.get_candidates(year=2014, job=j)
-        legendas_df = client.get_coalitions(year=2014, job=j)
-
-        assert self._count_df(cand_df) == 0, "candidatos, 2014, job %d" % j
-        assert self._count_df(legendas_df) == 0, "legendas, 2014, job %d" % j
 ```
 
 ## Correção Descrição Eleição (2010)
@@ -226,23 +226,6 @@ def apply(self, df: pd.DataFrame):
     return df
 ```
 
-## Padronização do Código Situação Turno
-* Anos afetados: 2014, 2010
-* Bases afetadas: candidatos
-
-**Correção**: Substituímos todas os códigos pesquisando pela descrição do código situação turno
-```python
-def apply(self, df: pd.DataFrame):
-    df.at[df["COD_SIT_TOT_TURNO"] == "-1", "DESC_SIT_TOT_TURNO"] = "#NULO#"
-
-    df.at[df["DESC_SIT_TOT_TURNO"] == "ELEITO", "COD_SIT_TOT_TURNO"] = "1"
-    df.at[df["COD_SIT_TOT_TURNO"] == "ELEITO POR QP", "COD_SIT_TOT_TURNO"] = "2"
-    df.at[df["COD_SIT_TOT_TURNO"] == "ELEITO POR MÉDIA", "COD_SIT_TOT_TURNO"] = "3"
-    df.at[df["COD_SIT_TOT_TURNO"] == "NÃO ELEITO", "COD_SIT_TOT_TURNO"] = "4"
-    df.at[df["COD_SIT_TOT_TURNO"] == "SUPLENTE", "COD_SIT_TOT_TURNO"] = "5"
-    df.at[df["COD_SIT_TOT_TURNO"] == "2º TURNO", "COD_SIT_TOT_TURNO"] = "6"
-```
-
 ## Corrigir Sequencia Coligação (2014)
 * Anos afetados: 2014
 * Bases afetadas: legendas
@@ -295,3 +278,211 @@ def test(self, client):
     assert len(df[df['SEQUENCIAL_COLIGACAO'] > 0][df['SEQUENCIAL_COLIGACAO'] < 10000]) == 0, "wrong SEQUENCIAL_COLIGACAO"
 ```
 
+## Corrigir COMPOSICAO_LEGENDA (2006)
+* Anos afetados: 2006
+* Bases afetadas: candidatos
+
+**Correção**: A correção visa padronizar o COMPOSICAO_LEGENDA da base de candidatos usando a base de legendas
+```python
+def apply(self, df):
+    leg = pd.read_csv(self.leg_path, sep=';', dtype=str, low_memory=False)\
+        .append(pd.read_csv(self.leg_presidente_path, sep=';', dtype=str, low_memory=False))
+
+    idx = ["ANO_ELEICAO", "CODIGO_CARGO", "NUMERO_PARTIDO", "SIGLA_UE"]
+    columns = df.columns.tolist()
+    
+    leg = leg.drop_duplicates(idx)
+
+    before = len(df)
+    df = df.set_index(idx)
+    df = df.merge(leg.set_index(idx), how='left', left_index=True, right_index=True).reset_index()
+
+    df['COMPOSICAO_LEGENDA'] = df['COMPOSICAO_COLIGACAO']
+    df['CODIGO_LEGENDA'] = df['SEQUENCIA_COLIGACAO']
+    df['SIGLA_LEGENDA'] = df['SIGLA_PARTIDO_y']
+    df['SIGLA_PARTIDO_x'] = df['SIGLA_PARTIDO_y']
+    df['NOME_COLIGACAO_x'] = df['NOME_COLIGACAO_y']
+    df = resolve_conflicts(df)
+
+    after = len(df)
+    if after > before:
+        raise Exception(f'Duplicating Values {after - before}')
+
+    return df[columns]
+```
+
+## Padronizar COD_SIT_TOT_TURNO (1998)
+* Anos afetados: 1998
+* Bases afetadas: candidatos
+
+**Correção**: Padronizar o COD_SIT_TOT_TURNO
+```python
+def apply(self, df: pd.DataFrame):
+    # Move all COD to AUX
+    df.loc[df['COD_SIT_TOT_TURNO'] == '2', 'COD_SIT_TOT_TURNO'] = '206'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '3', 'COD_SIT_TOT_TURNO'] = '309'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '5', 'COD_SIT_TOT_TURNO'] = '502'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '6', 'COD_SIT_TOT_TURNO'] = '605'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7', 'COD_SIT_TOT_TURNO'] = '7010'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8', 'COD_SIT_TOT_TURNO'] = '8011'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9', 'COD_SIT_TOT_TURNO'] = '9012'  # 9 -> 12
+
+    # Apply COD changes
+    df.loc[df['COD_SIT_TOT_TURNO'] == '206', 'COD_SIT_TOT_TURNO'] = '6'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '309', 'COD_SIT_TOT_TURNO'] = '9'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '502', 'COD_SIT_TOT_TURNO'] = '2'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '605', 'COD_SIT_TOT_TURNO'] = '5'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7010', 'COD_SIT_TOT_TURNO'] = '10'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8011', 'COD_SIT_TOT_TURNO'] = '11'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9012', 'COD_SIT_TOT_TURNO'] = '12'  # 9 -> 12
+
+    return apply_description(df)
+```
+
+## Padronizar COD_SIT_TOT_TURNO (2000)
+* Anos afetados: 2000
+* Bases afetadas: candidatos
+
+**Correção**: Padronizar o COD_SIT_TOT_TURNO
+```python
+def apply(self, df: pd.DataFrame):
+    # Move all COD to AUX
+    df.loc[df['COD_SIT_TOT_TURNO'] == '2', 'COD_SIT_TOT_TURNO'] = '206'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '3', 'COD_SIT_TOT_TURNO'] = '309'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '5', 'COD_SIT_TOT_TURNO'] = '502'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '6', 'COD_SIT_TOT_TURNO'] = '605'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7', 'COD_SIT_TOT_TURNO'] = '7010'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8', 'COD_SIT_TOT_TURNO'] = '8011'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9', 'COD_SIT_TOT_TURNO'] = '9012'  # 9 -> 12
+    df.loc[df['COD_SIT_TOT_TURNO'] == '10', 'COD_SIT_TOT_TURNO'] = '1016'  # 10 -> 16
+
+    # Apply COD changes
+    df.loc[df['COD_SIT_TOT_TURNO'] == '206', 'COD_SIT_TOT_TURNO'] = '6'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '309', 'COD_SIT_TOT_TURNO'] = '9'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '502', 'COD_SIT_TOT_TURNO'] = '2'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '605', 'COD_SIT_TOT_TURNO'] = '5'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7010', 'COD_SIT_TOT_TURNO'] = '10'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8011', 'COD_SIT_TOT_TURNO'] = '11'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9012', 'COD_SIT_TOT_TURNO'] = '12'  # 9 -> 12
+    df.loc[df['COD_SIT_TOT_TURNO'] == '1016', 'COD_SIT_TOT_TURNO'] = '16'  # 10 -> 16
+
+    return apply_description(df)
+```
+
+## Padronizar COD_SIT_TOT_TURNO (2002)
+* Anos afetados: 2002
+* Bases afetadas: candidatos
+
+**Correção**: Padronizar o COD_SIT_TOT_TURNO
+```python
+def apply(self, df: pd.DataFrame):
+    df.loc[df['COD_SIT_TOT_TURNO'] == '-3', 'COD_SIT_TOT_TURNO'] = '-1'  # -3 -> -1
+
+    # Move all COD to AUX
+    df.loc[df['COD_SIT_TOT_TURNO'] == '2', 'COD_SIT_TOT_TURNO'] = '206'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '3', 'COD_SIT_TOT_TURNO'] = '309'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '5', 'COD_SIT_TOT_TURNO'] = '502'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '6', 'COD_SIT_TOT_TURNO'] = '605'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7', 'COD_SIT_TOT_TURNO'] = '7010'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8', 'COD_SIT_TOT_TURNO'] = '8011'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9', 'COD_SIT_TOT_TURNO'] = '9012'  # 9 -> 12
+
+    # Apply COD changes
+    df.loc[df['COD_SIT_TOT_TURNO'] == '206', 'COD_SIT_TOT_TURNO'] = '6'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '309', 'COD_SIT_TOT_TURNO'] = '9'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '502', 'COD_SIT_TOT_TURNO'] = '2'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '605', 'COD_SIT_TOT_TURNO'] = '5'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7010', 'COD_SIT_TOT_TURNO'] = '10'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8011', 'COD_SIT_TOT_TURNO'] = '11'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9012', 'COD_SIT_TOT_TURNO'] = '12'  # 9 -> 12
+
+    return apply_description(df)
+```
+
+## Padronizar COD_SIT_TOT_TURNO (2004)
+* Anos afetados: 2004
+* Bases afetadas: candidatos
+
+**Correção**: Padronizar o COD_SIT_TOT_TURNO
+```python
+def apply(self, df: pd.DataFrame):
+    df.loc[df['COD_SIT_TOT_TURNO'] == '-3', 'COD_SIT_TOT_TURNO'] = '-1'  # -3 -> -1
+
+    # Move all COD to AUX
+    df.loc[df['COD_SIT_TOT_TURNO'] == '2', 'COD_SIT_TOT_TURNO'] = '206'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '3', 'COD_SIT_TOT_TURNO'] = '309'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '5', 'COD_SIT_TOT_TURNO'] = '502'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '6', 'COD_SIT_TOT_TURNO'] = '605'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7', 'COD_SIT_TOT_TURNO'] = '7010'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8', 'COD_SIT_TOT_TURNO'] = '8011'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9', 'COD_SIT_TOT_TURNO'] = '9012'  # 9 -> 12
+
+    # Apply COD changes
+    df.loc[df['COD_SIT_TOT_TURNO'] == '206', 'COD_SIT_TOT_TURNO'] = '6'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '309', 'COD_SIT_TOT_TURNO'] = '9'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '502', 'COD_SIT_TOT_TURNO'] = '2'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '605', 'COD_SIT_TOT_TURNO'] = '5'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7010', 'COD_SIT_TOT_TURNO'] = '10'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8011', 'COD_SIT_TOT_TURNO'] = '11'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9012', 'COD_SIT_TOT_TURNO'] = '12'  # 9 -> 12
+
+    return apply_description(df)
+```
+
+## Padronizar COD_SIT_TOT_TURNO (2006)
+* Anos afetados: 2006
+* Bases afetadas: candidatos
+
+**Correção**: Padronizar o COD_SIT_TOT_TURNO
+```python
+def apply(self, df: pd.DataFrame):
+    # Move all COD to AUX
+    df.loc[df['COD_SIT_TOT_TURNO'] == '2', 'COD_SIT_TOT_TURNO'] = '206'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '3', 'COD_SIT_TOT_TURNO'] = '309'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '5', 'COD_SIT_TOT_TURNO'] = '502'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '6', 'COD_SIT_TOT_TURNO'] = '605'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7', 'COD_SIT_TOT_TURNO'] = '7010'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8', 'COD_SIT_TOT_TURNO'] = '8011'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9', 'COD_SIT_TOT_TURNO'] = '9012'  # 9 -> 12
+
+    # Apply COD changes
+    df.loc[df['COD_SIT_TOT_TURNO'] == '206', 'COD_SIT_TOT_TURNO'] = '6'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '309', 'COD_SIT_TOT_TURNO'] = '9'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '502', 'COD_SIT_TOT_TURNO'] = '2'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '605', 'COD_SIT_TOT_TURNO'] = '5'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7010', 'COD_SIT_TOT_TURNO'] = '10'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8011', 'COD_SIT_TOT_TURNO'] = '11'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9012', 'COD_SIT_TOT_TURNO'] = '12'  # 9 -> 12
+
+    return apply_description(df)
+```
+
+## Padronizar COD_SIT_TOT_TURNO (2008)
+* Anos afetados: 2008
+* Bases afetadas: candidatos
+
+**Correção**: Padronizar o COD_SIT_TOT_TURNO
+```python
+def apply(self, df: pd.DataFrame):
+    # Move all COD to AUX
+    df.loc[df['COD_SIT_TOT_TURNO'] == '2', 'COD_SIT_TOT_TURNO'] = '206'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '3', 'COD_SIT_TOT_TURNO'] = '309'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '5', 'COD_SIT_TOT_TURNO'] = '502'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '6', 'COD_SIT_TOT_TURNO'] = '605'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7', 'COD_SIT_TOT_TURNO'] = '7010'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8', 'COD_SIT_TOT_TURNO'] = '8011'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9', 'COD_SIT_TOT_TURNO'] = '9012'  # 9 -> 12
+    df.loc[df['COD_SIT_TOT_TURNO'] == '10', 'COD_SIT_TOT_TURNO'] = '1015'  # 10 -> 15
+
+    # Apply COD changes
+    df.loc[df['COD_SIT_TOT_TURNO'] == '206', 'COD_SIT_TOT_TURNO'] = '6'  # 2 -> 6
+    df.loc[df['COD_SIT_TOT_TURNO'] == '309', 'COD_SIT_TOT_TURNO'] = '9'  # 3 -> 9
+    df.loc[df['COD_SIT_TOT_TURNO'] == '502', 'COD_SIT_TOT_TURNO'] = '2'  # 5 -> 2
+    df.loc[df['COD_SIT_TOT_TURNO'] == '605', 'COD_SIT_TOT_TURNO'] = '5'  # 6 -> 5
+    df.loc[df['COD_SIT_TOT_TURNO'] == '7010', 'COD_SIT_TOT_TURNO'] = '10'  # 7 -> 10
+    df.loc[df['COD_SIT_TOT_TURNO'] == '8011', 'COD_SIT_TOT_TURNO'] = '11'  # 8 -> 11
+    df.loc[df['COD_SIT_TOT_TURNO'] == '9012', 'COD_SIT_TOT_TURNO'] = '12'  # 9 -> 12
+    df.loc[df['COD_SIT_TOT_TURNO'] == '1015', 'COD_SIT_TOT_TURNO'] = '15'  # 10 -> 15
+
+    return apply_description(df)
+```
