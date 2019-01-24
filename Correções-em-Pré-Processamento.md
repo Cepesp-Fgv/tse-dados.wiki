@@ -635,3 +635,20 @@ def apply_description(df: pd.DataFrame):
 
     return df
 ```
+
+
+## Padronizar SIGLA_UE
+* Anos afetados: 2018, 2016, 2014, 2012, 2010, 2008, 2006, 2004, 2002, 2000, 1998
+* Bases afetadas: votos (exceto ZZ), candidatos, legendas
+
+**Correção**: Padronizar o SIGLA_UE
+```python
+def apply(self, df):
+    df.loc[df.CODIGO_CARGO == '1', 'SIGLA_UE'] = 'BR'
+    df.loc[df.CODIGO_CARGO == '3', 'SIGLA_UE'] = df['SIGLA_UF']
+    df.loc[df.CODIGO_CARGO == '5', 'SIGLA_UE'] = df['SIGLA_UF']
+    df.loc[df.CODIGO_CARGO == '6', 'SIGLA_UE'] = df['SIGLA_UF']
+    df.loc[df.CODIGO_CARGO == '7', 'SIGLA_UE'] = df['SIGLA_UF']
+
+    return df
+```
