@@ -1,4 +1,4 @@
-Dentro da pasta `storage` encontram-se os dados carregados do repositório de dados. Eles foram estruturados de forma a otimizar o processo da consulta. Os arquivos de leitura de cada repositório _**lib/{repositorio}/readers.py**_ são responsáveis por implementar a logica de acessos para esses arquivos bem como a sua leitura.
+Dentro da pasta `storage` encontram-se os dados carregados do repositório de dados. Eles foram estruturados de forma a otimizar o processo da consulta. Os arquivos de leitura de cada repositório _**lib/{repositorio}/readers.py**_ são responsáveis por implementar a lógica de acessos para esses arquivos bem como a sua leitura.
 
 ## Repositório Eleições por Cargo _([lib/tse/readers.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/tse/readers.py))_
 Neste repositório estruturamos os arquivos da seguinte forma:
