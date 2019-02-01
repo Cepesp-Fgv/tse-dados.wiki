@@ -10,7 +10,7 @@ def apply(self, df):
     return df
 ```
 
-**Teste**: Procuramos pelos novos candidatos realizamos consultas. Esse número deve ser maior que zero.
+**Teste**: Procuramos pelos novos candidatos e realizamos consultas. Esse número deve ser maior que zero.
 ```python
 def test(self, client):
     df_2 = client.get_candidates(year=2014, job=2)
