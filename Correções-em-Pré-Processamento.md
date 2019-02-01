@@ -253,7 +253,8 @@ def test(self, client):
 * Anos afetados: 2010
 * Bases afetadas: legendas
 
-**Correção**: No ano 2010, não existia coluna CODIGO_COLIGACAO, nesse caso a única solução possível é aplica um join da legenda com os candidatos e extrair o CODIGO_LEGENDA para o SEQUENCIA_COLIGACAO
+**Correção**: No ano 2010, não existia coluna CODIGO_COLIGACAO. Nesse caso, a única solução possível é aplicar um join da legenda com os candidatos e extrair o CODIGO_LEGENDA para o SEQUENCIA_COLIGACAO
+
 ```python
 idx = ['ANO_ELEICAO', 'NUM_TURNO', 'CODIGO_CARGO', 'NUMERO_PARTIDO']
 
