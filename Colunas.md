@@ -237,4 +237,4 @@ Neste caso a padronização das colunas foi feita no pré-processamento dos arqu
 *Uma [correção](https://github.com/Cepesp-Fgv/tse-dados/blob/5ed7b2248ac22cf3a029cb2068e793933342b427/CepespDataWeb/lib/legendas/readers.py#L34) foi aplicada para padronizar a coluna SEQUENCIAL_COLIGACAO, pois ela está presente nos arquivos do repositório como SEQUENCIA_COLIGACAO (faltando um L na palavra SEQUENCIAL)
 
 ### Ordem das colunas
-A ordem em que as colunas são especificadas influencia na ordem do arquivo final, elas foram organizadas de modo em que o ano da eleição é o primeiro dado, logo em seguida exibimos as colunas com os dados da agregação regional e/ou política quando disponíveis e por fim os dados da votação, candidato ou legenda selecionada.
+A ordem em que as colunas são especificadas influencia a ordem do arquivo final. Elas foram organizadas de modo que o ano da eleição é dado pela primeira coluna, seguido das colunas referentes à agregação regional e/ou política (quando disponíveis), e dos dados dados da votação, candidato ou legenda selecionado(a).
