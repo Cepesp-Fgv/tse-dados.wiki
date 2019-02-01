@@ -198,7 +198,7 @@ def test(self, client):
     assert len(df[df['SEQUENCIAL_COLIGACAO'] > 0][df['SEQUENCIAL_COLIGACAO'] < 10000]) == 0, "wrong SEQUENCIAL_COLIGACAO"
 ```
 
-## Correção Titulo de Eleitor
+## Correção Título de Eleitor e CPF
 * Anos afetados: 2018, 2016, 2014, 2012, 2010, 2008, 2006, 2004, 2002, 2000, 1998
 * Bases afetadas: candidatos
 
