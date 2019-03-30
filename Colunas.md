@@ -3,8 +3,8 @@ Cada tipo consulta retorna colunas diferentes. Para que esta funcionalidade foss
 Esta lógica é implementada para cada repositório no arquivo _**lib/{repositorio}/columns.py**_.
 (Para mais informações da estrutura básica leia [Estrutura do Projeto](Estrutura))
 
-## Repositório Eleições por Cargo _([lib/tse/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/tse/columns.py))_
-Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. 
+## Repositório Eleições por Cargo
+Neste caso a padronização das colunas, foi feita no pré-processamento dos arquivos. 
 Logo só foi necessário dividir as colunas por agregação política e agregação regional
 
 ### Agregação Política - Candidato
