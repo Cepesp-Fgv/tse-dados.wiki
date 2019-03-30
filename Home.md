@@ -17,5 +17,3 @@
    - [Corrigir Sequencia Coligação (2010)](Correções-em-Pré-Processamento#corrigir-sequencia-coligação-2010)
    - [Corrigir Código Cor Raça](Correções-em-Pré-Processamento#corrigir-código-cor-raça)
    - [Corrigir Email Candidato](Correções-em-Pré-Processamento#corrigir-email-candidato)
- - [Pós-Processamento](Pós-processamento)
- - [Pré-processamento](Pré-processamento)
