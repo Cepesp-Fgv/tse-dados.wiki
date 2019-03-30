@@ -144,7 +144,7 @@ _Adicionar_
 ### Sobre as Agregações Regionais Zona e Município-Zona
 A coluna NUM_ZONA é um número inteiro e não único para cada zona. Uma Zona pode conter muitos ou nenhum município e um Município pode conter muitas ou nenhuma Zona. São Paulo, por exemplo, possui 35 zonas; enquanto no Acre existem zonas agregando 4 municípios. Esse relacionamento complexo foi o que tornou essas agregações mais difíceis de se organizar.
 
-## Repositório Resultados da Eleição _([lib/votos/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/votos/columns.py))_
+## Repositório Resultados da Eleição
 Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. Logo só foi necessário dividir as colunas por agregação regional.
 
 Como não existe agregação política nessa consulta, só existe uma _**Base Padrão**_ para as colunas. O processo para as [Agregações Regionais](#agrega%C3%A7%C3%B5es-regionais) se repete.
@@ -161,7 +161,7 @@ _Base Padrão_
  - NUMERO_CANDIDATO
  - QTDE_VOTOS
 
-## Repositório Candidatos _([lib/candidatos/columns.py](https://github.com/Cepesp-Fgv/tse-dados/blob/master/CepespDataWeb/lib/candidatos/columns.py))_
+## Repositório Candidatos
 Neste caso a padronização das colunas foi feita no pré-processamento dos arquivos. Logo só existe uma única lista de colunas.
 
  - DATA_GERACAO
