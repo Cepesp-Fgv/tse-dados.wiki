@@ -1,5 +1,5 @@
 # Pré processamento
-Antes exportar os arquivos para o AWS Athenas, os dados do TSE passam por um longo processo de tratamento onde são aplicadas diversas correções em vários arquivos. Cada correção visa resolver um único problema de cada vez e sempre focado no ano do problema. Na base de dados de candidados, por exemplo, nos anos anteriores a 2014 não existia o campo CODIGO_COR_RACA. Afim de padronizar os arquivos adicionamos a coluna nos anos anteriores [(Veja a correção)](https://github.com/Cepesp-Fgv/tse-dados/wiki/Corre%C3%A7%C3%B5es-em-Pr%C3%A9-Processamento#corrigir-c%C3%B3digo-cor-ra%C3%A7a).
+Antes exportar os arquivos para o AWS Athenas, os dados do TSE passam por um longo processo de tratamento onde são aplicadas diversas correções em vários arquivos. Cada correção visa resolver um único problema de cada vez e sempre focado no ano do problema. Na base de dados de candidatos, por exemplo, nos anos anteriores a 2014 não existia o campo CODIGO_COR_RACA. Afim de padronizar os arquivos adicionamos a coluna nos anos anteriores [(Veja a correção)](https://github.com/Cepesp-Fgv/tse-dados/wiki/Corre%C3%A7%C3%B5es-em-Pr%C3%A9-Processamento#corrigir-c%C3%B3digo-cor-ra%C3%A7a).
 Abaixo, você poderá ver cada correção aplicada.
 
 ## Adicionar Cargos Extras (2014)
